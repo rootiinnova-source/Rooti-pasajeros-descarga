@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooti Pasajeros v2.0.0 — Descarga Oficial Yagua</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      color: #f8fafc;
+      background-color: #061412;
+      background-image:
+        linear-gradient(180deg, rgba(4, 15, 13, 0.20) 0%, rgba(5, 18, 24, 0.35) 100%),
+        url('parada-yagua.jpeg'),
+        radial-gradient(circle at 25% 15%, #065f46 0%, #09151e 50%, #030712 100%);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(165deg, #0c2420 0%, #09171c 52%, #071017 100%);
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+      border: 1.5px solid rgba(52, 211, 153, 0.35);
+      box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(16, 185, 129, 0.14);
+      text-align: center;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 78, 59, 0.65);
+      color: #34d399;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .ver-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #d97706 0%, #f59e0b 50%, #d97706 100%);
+      color: #1c1002;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .title-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .nav-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      border: 2px solid #10b981;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #34d399;
+      flex-shrink: 0;
+    }
+
+    .sub {
+      color: #e2e8f0;
+      font-size: 15.5px;
+      line-height: 1.48;
+      margin-bottom: 22px;
+      padding: 0 4px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #022c22;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 18px;
+      padding: 16px 18px;
+      border-radius: 15px;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .security-note {
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .meta-note {
+      color: #94a3b8;
+      font-size: 11.5px;
+      margin-top: 4px;
+      margin-bottom: 22px;
+    }
+
+    .steps-section {
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 18px;
+    }
+
+    .steps-section h2 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .step-box {
+      position: relative;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 14px;
+      padding: 14px 6px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .step-num {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-icon {
+      margin-top: 4px;
+      margin-bottom: 7px;
+      color: #10b981;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.25;
+      margin-top: 3px;
+    }
+
+    .foot {
+      color: #94a3b8;
+      font-size: 11.5px;
+      line-height: 1.4;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-row">
+      <span class="live-pill"><span class="dot"></span>RUTA YAGUA • EN VIVO</span>
+      <span class="ver-pill">v2.0.0</span>
+    </div>
+
+    <div class="trust-pill">
+      <span>★</span>
+      <span>EN USO POR PASAJEROS DE YAGUA</span>
+    </div>
+
+    <div class="brand">
+      <div class="title-line">
+        <h1>Rooti</h1>
+        <span class="nav-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/>
+          </svg>
+        </span>
+      </div>
+      <h1>Pasajeros</h1>
+    </div>
+
+    <p class="sub">
+      Mira dónde vienen las unidades de la ruta en tiempo real y evita esperas largas en la parada. Funciona incluso con señal baja.
+    </p>
+
+    <a class="btn" href="https://github.com/rootiinnova-source/Rooti-pasajeros-descarga/releases/download/v2.0.0/rooti-pasajeros.apk">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Descargar App (Android)</span>
+    </a>
+
+    <p class="security-note">Instalación segura • Sin publicidad ni cobros ocultos</p>
+    <p class="meta-note">55.3 MB • APK oficial firmado • Mapas offline incluidos</p>
+
+    <section class="steps-section">
+      <h2>Cómo instalar en 30 segundos</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </div>
+          <div class="step-title">Descargar</div>
+          <div class="step-desc">Toca el botón verde</div>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <div class="step-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="6" fill="rgba(16,185,129,0.2)"/>
+              <circle cx="16" cy="12" r="3.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="step-title">Permitir</div>
+          <div class="step-desc">Solo se pide la 1ra vez</div>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+          </div>
+          <div class="step-title">Abrir</div>
+          <div class="step-desc">Y ubica tu unidad</div>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">Sistema de Transporte Inteligente<br>Rooti • Yagua</p>
+  </main>
+</body>
+</html>
